@@ -1,0 +1,9 @@
+id,stride,abuse_case,likelihood,impact,control,verify
+R1,Spoofing,Attacker guesses or reuses passwords at /login,4,4,Rate limit and generic errors; add MFA,Sixth attempt in a minute returns 429
+R2,Information disclosure,users.db is copied from the laptop or repository,2,5,scrypt hashes; keep users.db out of Git; limit file access,No plaintext in DB; git status hides users.db
+R3,Spoofing,Stolen session cookie is replayed,2,4,HttpOnly Secure SameSite; expiry; server-side logout; HTTPS when deployed,Old cookie fails after logout
+R4,Tampering,SQL injection through form fields,2,5,Parameterized queries and input allowlist,Code review and malformed input test
+R5,Tampering,Another site submits a forged POST,2,3,CSRF token and SameSite=Strict,POST without token returns 400
+R6,Repudiation,User denies a login and there is no record,3,3,Log time account IP and result without passwords,Failed and successful logins appear in log
+R7,Denial of service,Request flood exhausts password hashing,3,3,Rate limit and request size cap; proxy limits when deployed,Large and repeated requests are rejected
+R8,Elevation of privilege,Vulnerable dependency allows code execution,2,5,Pin versions and audit dependencies,pip-audit report reviewed
